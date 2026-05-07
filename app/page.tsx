@@ -241,16 +241,16 @@ export default function Home() {
       >
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <KineLogo className="w-7 h-7 text-teal-600" />
-            <span className="font-bold text-lg tracking-tight">Kinesiología Urquiza</span>
+            <KineLogo className={`w-7 h-7 transition-colors duration-300 ${scrolled ? "text-teal-600" : "text-white"}`} />
+            <span className={`font-bold text-lg tracking-tight transition-colors duration-300 ${scrolled ? "text-neutral-900" : "text-white"}`}>Kinesiología Urquiza</span>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-teal-600 transition-colors"
+                className={`transition-colors duration-300 ${scrolled ? "text-neutral-600 hover:text-teal-600" : "text-white/80 hover:text-white"}`}
               >
                 {link.label}
               </a>
