@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { BackgroundPaths } from "@/components/ui/background-paths";
+import { BackgroundPaths, KineLogo } from "@/components/ui/background-paths";
 import { Button } from "@/components/ui/button";
 import {
   Activity,
@@ -212,10 +212,6 @@ export default function Home() {
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const scrollToContact = () => {
-    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <div className="min-h-screen bg-white text-neutral-900 font-sans">
 
@@ -245,7 +241,7 @@ export default function Home() {
       >
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-teal-600" />
+            <KineLogo className="w-7 h-7 text-teal-600" />
             <span className="font-bold text-lg tracking-tight">Kinesiología Urquiza</span>
           </div>
 
@@ -320,23 +316,6 @@ export default function Home() {
         >
           <ChevronDown className="w-6 h-6 text-neutral-400" />
         </motion.div>
-      </div>
-
-      {/* ── Obras sociales strip ── */}
-      <div className="bg-teal-600 text-white py-3">
-        <div className="container mx-auto px-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-1 text-sm font-medium text-center">
-          <span className="flex items-center gap-2">
-            <CreditCard className="w-4 h-4 opacity-80" />
-            Cobertura directa OSDE 210 / 310 / 410 / 510
-          </span>
-          <span className="hidden sm:block opacity-50">|</span>
-          <span className="flex items-center gap-2">
-            <Clock className="w-4 h-4 opacity-80" />
-            Lunes a Viernes · 8:00 a 20:00 hs
-          </span>
-          <span className="hidden sm:block opacity-50">|</span>
-          <span>Reintegro disponible para otras coberturas</span>
-        </div>
       </div>
 
       {/* ── Servicios ── */}
@@ -603,13 +582,24 @@ export default function Home() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="bg-neutral-900 text-neutral-400 py-8">
+      <footer className="bg-neutral-900 text-neutral-400 py-10">
         <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-teal-500" />
             <span className="text-white font-semibold">Kinesiología Urquiza</span>
           </div>
-          <div>© 2025 Kinesiología Urquiza · Villa Urquiza, CABA. Todos los derechos reservados.</div>
+          <div className="text-center">
+            <div>© 2025 Kinesiología Urquiza · Villa Urquiza, CABA. Todos los derechos reservados.</div>
+            <div className="flex items-center justify-center gap-4 mt-2">
+              <a href="/politica-de-privacidad" className="hover:text-teal-400 transition-colors">
+                Política de Privacidad
+              </a>
+              <span className="opacity-30">·</span>
+              <a href="/aviso-legal" className="hover:text-teal-400 transition-colors">
+                Aviso Legal
+              </a>
+            </div>
+          </div>
           <nav className="flex gap-5 text-neutral-500">
             {navLinks.map((link) => (
               <a
